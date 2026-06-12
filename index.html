@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RunPulse — Premium running dashboard for tracking runs, heart rate, sleep, stress, and training progress." />
+  <meta name="theme-color" content="#0A0E1A" />
+  <title>RunPulse — Running Dashboard</title>
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/index.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/charts.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/story-cards.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       AUTH CONTAINER — Login / Register (shown when not authenticated)
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="auth-container"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       APP CONTAINER — Main Application (hidden until authenticated)
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="app-container" class="app-container" style="display:none;">
+
+    <!-- Mobile Sidebar Toggle -->
+    <button id="sidebar-toggle" class="sidebar__toggle" aria-label="Toggle sidebar" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- ── Desktop Sidebar Navigation ──────────────────────────────── -->
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar__logo">
+        <div class="sidebar__logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="2.5" fill="none"/>
+            <path d="M10 20 L14 12 L18 17 L22 10" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#06D6A0"/>
+                <stop offset="100%" stop-color="#118AB2"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="sidebar__logo-text">RunPulse</span>
+      </div>
+
+      <ul class="sidebar__nav">
+        <li>
+          <a href="#dashboard" class="sidebar__nav-item active" data-page="dashboard">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span class="sidebar__nav-label">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#training" class="sidebar__nav-item" data-page="training">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19 L8 11 L12 15 L16 7 L20 13"/>
+              <polyline points="17 7 20 7 20 10"/>
+            </svg>
+            <span class="sidebar__nav-label">Training Log</span>
+          </a>
+        </li>
+        <li>
+          <a href="#heart-rate" class="sidebar__nav-item" data-page="heart-rate">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0L12 5.36l-.77-.78a5.4 5.4 0 0 0-7.65 0 5.4 5.4 0 0 0 0 7.65L12 20.64l8.42-8.42a5.4 5.4 0 0 0 0-7.65z"/>
+              <polyline points="3 12 7 12 9 8 12 16 14 12 18 12"/>
+            </svg>
+            <span class="sidebar__nav-label">Heart Rate</span>
+          </a>
+        </li>
+        <li>
+          <a href="#progress" class="sidebar__nav-item" data-page="progress">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+              <line x1="3" y1="20" x2="21" y2="20"/>
+            </svg>
+            <span class="sidebar__nav-label">Progress</span>
+          </a>
+        </li>
+        <li>
+          <a href="#sleep" class="sidebar__nav-item" data-page="sleep">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+            <span class="sidebar__nav-label">Sleep</span>
+          </a>
+        </li>
+        <li>
+          <a href="#stress" class="sidebar__nav-item" data-page="stress">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <line x1="9" y1="9" x2="9.01" y2="9"/>
+              <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+            <span class="sidebar__nav-label">Stress</span>
+          </a>
+        </li>
+        <li>
+          <a href="#goals" class="sidebar__nav-item" data-page="goals">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+            <span class="sidebar__nav-label">Goals</span>
+          </a>
+        </li>
+        <li>
+          <a href="#story" class="sidebar__nav-item" data-page="story">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span class="sidebar__nav-label">IG Story</span>
+          </a>
+        </li>
+        <li>
+          <a href="#settings" class="sidebar__nav-item" data-page="settings">
+            <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span class="sidebar__nav-label">Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar__footer">
+        <button id="sidebar-logout-btn" class="sidebar__logout" type="button">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ── Mobile Bottom Navigation ────────────────────────────────── -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <div class="bottom-nav__items">
+        <a href="#dashboard" class="bottom-nav__item active" data-page="dashboard">
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="bottom-nav__label">Dashboard</span>
+        </a>
+        <a href="#training" class="bottom-nav__item" data-page="training">
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19 L8 11 L12 15 L16 7 L20 13"/>
+            <polyline points="17 7 20 7 20 10"/>
+          </svg>
+          <span class="bottom-nav__label">Training</span>
+        </a>
+        <a href="#heart-rate" class="bottom-nav__item" data-page="heart-rate">
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0L12 5.36l-.77-.78a5.4 5.4 0 0 0-7.65 0 5.4 5.4 0 0 0 0 7.65L12 20.64l8.42-8.42a5.4 5.4 0 0 0 0-7.65z"/>
+            <polyline points="3 12 7 12 9 8 12 16 14 12 18 12"/>
+          </svg>
+          <span class="bottom-nav__label">Heart</span>
+        </a>
+        <a href="#sleep" class="bottom-nav__item" data-page="sleep">
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <span class="bottom-nav__label">Sleep</span>
+        </a>
+        <a href="#settings" class="bottom-nav__item" data-page="settings">
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="1"/>
+            <circle cx="19" cy="12" r="1"/>
+            <circle cx="5" cy="12" r="1"/>
+          </svg>
+          <span class="bottom-nav__label">More</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ── Main Content Area ───────────────────────────────────────── -->
+    <main id="main-content" class="main-content"></main>
+
+    <!-- ── Modal Root ──────────────────────────────────────────────── -->
+    <div id="modal-root"></div>
+
+    <!-- ── Toast Notification Container ────────────────────────────── -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ── IG Story Hidden Canvas (1080×1920) ──────────────────────── -->
+    <div id="story-canvas-container" class="story-canvas-container" style="position:absolute;left:-9999px;top:-9999px;width:1080px;height:1920px;overflow:hidden;"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       FAB — Floating Action Button (Quick Log Run)
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="fab-container" class="fab-container" style="display:none;">
+    <button id="fab-quick-run" class="fab" type="button" aria-label="Quick log run">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:9999;width:100vw;height:100vh;"></canvas>
+
+  <!-- ── App Entry Point ───────────────────────────────────────────── -->
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
